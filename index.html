@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bhagavad Gita — The Cosmic Dialogue | All 18 Chapters & 700 Shlokas</title>
+<meta name="description" content="An immersive Bhagavad Gita learning experience. All 18 chapters and 700 shlokas with authentic Sanskrit, word-by-word meaning, and practical life applications.">
+<meta property="og:title" content="Bhagavad Gita — The Cosmic Dialogue">
+<meta property="og:description" content="Step into the Gita. Authentic Sanskrit, word-by-word meaning and practical life wisdom for all 700 verses.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#070710">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Inter:wght@300;400;500;600;700&family=Noto+Serif+Devanagari:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Book","name":"Bhagavad Gita","author":{"@type":"Person","name":"Vyasa"},"about":"Hindu scripture, philosophy, dharma","numberOfPages":700}
+</script>
+</head>
+<body>
+<!-- atmospheric layers -->
+<div id="nebula" aria-hidden="true"></div>
+<canvas id="stars" aria-hidden="true"></canvas>
+<canvas id="embers" aria-hidden="true"></canvas>
+<div id="cursor-glow" aria-hidden="true"></div>
+<div id="scroll-progress" aria-hidden="true"></div>
+
+<div class="app">
+
+<!-- NAV -->
+<nav class="nav" id="nav">
+  <a class="brand" onclick="go('home')">
+    <span class="mark"></span>
+    <span class="brand-txt">Bhagavad&nbsp;Gita<small>The Cosmic Dialogue</small></span>
+  </a>
+  <button class="menu-toggle" aria-label="Menu" onclick="document.querySelector('.nav-links').classList.toggle('open')">☰</button>
+  <div class="nav-links">
+    <button data-view="home" class="active" onclick="go('home')">Home</button>
+    <button data-view="chapters" onclick="go('chapters')">Chapters</button>
+    <button data-view="search" onclick="go('search')">Search</button>
+    <button data-view="daily" onclick="go('daily')">Daily</button>
+    <button data-view="graph" onclick="go('graph')">Knowledge Map</button>
+    <button data-view="progress" onclick="go('progress')">Progress</button>
+    <button class="ambient-btn" id="ambientBtn" onclick="toggleAmbient()" title="Ambient temple sound">
+      <span class="wave"><i></i><i></i><i></i><i></i></span> Ambience
+    </button>
+  </div>
+</nav>
+
+<!-- HOME -->
+<div class="view active" id="view-home">
+  <header class="hero" id="hero">
+    <div class="hero-bg" id="heroBg"></div>
+    <div class="hero-veil"></div>
+    <div class="hero-inner wrap">
+      <div class="chakra" aria-hidden="true">
+        <svg viewBox="0 0 100 100">
+          <defs><radialGradient id="g1"><stop offset="0" stop-color="#FBBF24"/><stop offset="1" stop-color="#7C3AED"/></radialGradient></defs>
+          <circle cx="50" cy="50" r="6" fill="url(#g1)"/>
+          <g stroke="#FBBF24" stroke-width="1" fill="none" opacity=".55">
+            <circle cx="50" cy="50" r="20"/><circle cx="50" cy="50" r="32"/><circle cx="50" cy="50" r="44"/></g>
+          <g stroke="#7C3AED" stroke-width="1.3" opacity=".8">
+            <line x1="50" y1="6" x2="50" y2="94"/><line x1="6" y1="50" x2="94" y2="50"/>
+            <line x1="19" y1="19" x2="81" y2="81"/><line x1="81" y1="19" x2="19" y2="81"/>
+            <line x1="33" y1="9" x2="67" y2="91"/><line x1="9" y1="67" x2="91" y2="33"/>
+            <line x1="67" y1="9" x2="33" y2="91"/><line x1="9" y1="33" x2="91" y2="67"/></g>
+          <g fill="#FBBF24" opacity=".9">
+            <circle cx="50" cy="6" r="2"/><circle cx="50" cy="94" r="2"/><circle cx="6" cy="50" r="2"/><circle cx="94" cy="50" r="2"/>
+            <circle cx="19" cy="19" r="1.5"/><circle cx="81" cy="81" r="1.5"/><circle cx="81" cy="19" r="1.5"/><circle cx="19" cy="81" r="1.5"/></g>
+        </svg>
+      </div>
+      <div class="hero-eyebrow">श्रीमद्भगवद्गीता</div>
+      <h1>Bhagavad Gita<span class="sub">The Cosmic Dialogue</span></h1>
+      <div class="sk dev">यदा यदा हि धर्मस्य ग्लानिर्भवति भारत</div>
+      <p class="hero-quote">“Whenever righteousness declines, I manifest myself.”
+        <span>A song of duty, devotion and clear action — spoken between Krishna and Arjuna on the battlefield of the soul.</span></p>
+      <div class="cta-row">
+        <button class="btn btn-gold" onclick="go('chapters')">Enter the 18 Chapters →</button>
+        <button class="btn btn-ghost" onclick="go('daily')">Today's Shloka</button>
+      </div>
+      <div class="stats">
+        <div class="stat"><b data-count="18">18</b><small>Chapters</small></div>
+        <div class="stat"><b data-count="700">700</b><small>Shlokas</small></div>
+        <div class="stat"><b>5000+</b><small>Years of wisdom</small></div>
+      </div>
+    </div>
+    <button class="scroll-cue" onclick="document.getElementById('homeBody').scrollIntoView({behavior:'smooth'})" aria-label="Scroll">
+      <span></span>
+    </button>
+  </header>
+
+  <div class="wrap" id="homeBody">
+    <div class="divider reveal"><svg viewBox="0 0 120 24"><path d="M0 12h44M76 12h44" stroke="#FBBF24" stroke-width="1" opacity=".4"/><circle cx="60" cy="12" r="5" fill="none" stroke="#FBBF24" stroke-width="1"/><circle cx="60" cy="12" r="1.6" fill="#FBBF24"/></svg></div>
+
+    <section>
+      <div class="eyebrow reveal">Orientation</div>
+      <h2 class="title reveal">What is the Bhagavad Gita?</h2>
+      <p class="lead reveal">The Bhagavad Gita ("Song of God") is a conversation between a worried warrior, Arjuna, and his wise friend Krishna, just before a great war. Arjuna is too shaken to fight. Krishna steadies him — and that talk becomes a timeless guide on how to live, how to face hard moments, and how to find peace.</p>
+      <div class="grid g3" style="margin-top:34px">
+        <div class="feature glass reveal"><span class="ico">🌌</span><h3>Why it matters today</h3><p>Anxiety, duty, decisions under pressure, the search for meaning — the Gita meets you exactly where modern life hurts.</p></div>
+        <div class="feature glass reveal"><span class="ico">🧭</span><h3>A practical guide</h3><p>Not abstract theory. A usable framework for work, relationships, stress and self-mastery.</p></div>
+        <div class="feature glass reveal"><span class="ico">🕊️</span><h3>Open to everyone</h3><p>Students, professionals, families and seekers — no prior knowledge needed to begin.</p></div>
+      </div>
+    </section>
+
+    <section class="band band-flute reveal">
+      <div class="band-inner glass">
+        <div class="eyebrow">Benefits</div>
+        <h2 class="title" style="font-size:clamp(1.6rem,3.4vw,2.3rem)">What studying the Gita gives you</h2>
+        <div class="grid g3" style="margin-top:26px">
+          <div class="feature soft"><span class="ico">🧠</span><h3>A calmer mind</h3><p>Tools for equanimity, focus and freedom from anxious overthinking.</p></div>
+          <div class="feature soft"><span class="ico">⚖️</span><h3>Clear decisions</h3><p>Act with conviction when duty and emotion pull in different directions.</p></div>
+          <div class="feature soft"><span class="ico">💼</span><h3>Better work & leadership</h3><p>Excellence through dedicated, selfless effort — leading by example.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="eyebrow reveal">Learning Path</div>
+      <h2 class="title reveal">How to journey through the Gita</h2>
+      <div class="path" style="margin-top:30px">
+        <div class="step glass reveal"><div><h3>Start with the despair · Ch. 1</h3><p>Meet Arjuna's crisis — the human moment everyone recognises.</p></div></div>
+        <div class="step glass reveal"><div><h3>Learn the core teaching · Ch. 2–6</h3><p>The soul, selfless action, meditation and the steady mind.</p></div></div>
+        <div class="step glass reveal"><div><h3>Deepen with devotion & vision · Ch. 7–12</h3><p>The divine nature, the cosmic form, and the path of love.</p></div></div>
+        <div class="step glass reveal"><div><h3>Refine character & liberation · Ch. 13–18</h3><p>The gunas, virtue, faith, and the great synthesis of surrender.</p></div></div>
+      </div>
+    </section>
+
+    <section class="reveal">
+      <div class="featured" id="homeFeatured"></div>
+    </section>
+  </div>
+</div>
+
+<!-- CHAPTERS -->
+<div class="view" id="view-chapters">
+  <div class="wrap"><section>
+    <div class="eyebrow">The 18 Chapters</div>
+    <h2 class="title">Eighteen Yogas, One Song</h2>
+    <p class="lead">Each chapter is a "yoga" — a path or discipline. Step into any chapter to explore its story, themes, lessons, and every verse.</p>
+    <div class="chapters-grid" id="chaptersGrid" style="margin-top:36px"></div>
+  </section></div>
+</div>
+
+<!-- CHAPTER DETAIL -->
+<div class="view" id="view-chapter">
+  <div class="wrap"><section>
+    <button class="back" onclick="go('chapters')">← All chapters</button>
+    <div id="chapterDetail"></div>
+  </section></div>
+</div>
+
+<!-- SHLOKA -->
+<div class="view" id="view-shloka">
+  <div class="wrap"><section>
+    <button class="back" id="shlokaBack">← Back to chapter</button>
+    <div class="shloka" id="shlokaDetail"></div>
+  </section></div>
+</div>
+
+<!-- SEARCH -->
+<div class="view" id="view-search">
+  <div class="wrap"><section>
+    <div class="eyebrow">Search & Filter</div>
+    <h2 class="title">Find wisdom for what you're facing</h2>
+    <div class="search-bar" style="margin-top:26px">
+      <span class="search-ico">🔍</span>
+      <input id="searchInput" placeholder="Search verses, chapters, themes, Sanskrit words…" oninput="runSearch()" autocomplete="off">
+      <kbd>↵</kbd>
+    </div>
+    <div class="filters" id="filterBar"></div>
+    <div id="searchResults"></div>
+  </section></div>
+</div>
+
+<!-- DAILY -->
+<div class="view" id="view-daily">
+  <div class="wrap"><section>
+    <div class="eyebrow">Daily Practice</div>
+    <h2 class="title">Today's Shloka</h2>
+    <div class="daily-card glass" id="dailyCard" style="margin-top:26px"></div>
+    <div style="margin-top:46px">
+      <div class="eyebrow">Quote Generator</div>
+      <h2 class="title" style="font-size:1.5rem">Need a spark of inspiration?</h2>
+      <div class="glass quote-box" id="quoteBox" style="margin-top:18px"></div>
+      <button class="btn btn-gold" style="margin-top:18px" onclick="genQuote()">✦ Generate a quote</button>
+    </div>
+  </section></div>
+</div>
+
+<!-- KNOWLEDGE GRAPH -->
+<div class="view" id="view-graph">
+  <div class="wrap"><section>
+    <div class="eyebrow">Knowledge Map</div>
+    <h2 class="title">How the core ideas connect</h2>
+    <p class="lead">The Gita's concepts form a living web. Action leads to discipline, discipline to a steady mind, the steady mind to detachment, and detachment back to peaceful action.</p>
+    <div class="glass kg" id="kg" style="margin-top:24px"></div>
+    <div class="grid g2" style="margin-top:24px">
+      <div class="panel glass"><h3>Desire → Destruction · Ch. 2.62–63</h3>
+        <p class="muted">Dwelling on objects breeds attachment → attachment breeds desire → desire breeds anger → anger breeds delusion → delusion destroys reason. The Gita's most famous chain of cause and effect.</p></div>
+      <div class="panel glass"><h3>The path upward</h3>
+        <p class="muted">Selfless action → discipline → a steady mind → wisdom → detachment → freedom. Each rung supports the next.</p></div>
+    </div>
+  </section></div>
+</div>
+
+<!-- PROGRESS -->
+<div class="view" id="view-progress">
+  <div class="wrap"><section>
+    <div class="eyebrow">Your Journey</div>
+    <h2 class="title">Progress & Achievements</h2>
+    <div class="glass progress-ring" id="progressRing" style="margin-top:24px"></div>
+    <div style="margin-top:14px">
+      <div class="eyebrow" style="margin:30px 0 16px">Bookmarked verses</div>
+      <div id="bookmarkList"></div>
+    </div>
+    <div style="margin-top:30px">
+      <div class="eyebrow" style="margin-bottom:16px">Badges</div>
+      <div class="badge-grid" id="badgeGrid"></div>
+    </div>
+    <button class="btn btn-ghost" style="margin-top:30px" onclick="resetJourney()">↺ Reset my journey</button>
+  </section></div>
+</div>
+
+<footer>
+  <div class="wrap">
+    <div class="brand foot" style="justify-content:center"><span class="mark"></span><span class="brand-txt">Bhagavad Gita<small>The Cosmic Dialogue</small></span></div>
+    <p class="muted" style="margin-top:12px">A learning experience built with respect for the original teachings.</p>
+    <p class="disc">Authentic Sanskrit, transliteration and word meanings are from open scholarly data (github.com/gita/gita). English translation: Swami Sivananda. Artwork is in the public domain via Wikimedia Commons. Simplified explanations are paraphrased for beginner accessibility; for scholarly or ritual use, consult authoritative editions and teachers.</p>
+  </div>
+</footer>
+
+</div><!-- /app -->
+
+<!-- AI GURU -->
+<button class="guru-fab" onclick="toggleGuru()" title="Ask the Gita Guru">🪔</button>
+<div class="guru-modal" id="guruModal">
+  <div class="guru-panel">
+    <div class="guru-head">
+      <span class="mark"></span>
+      <div><h3>Gita Guru</h3><small>Your study companion</small></div>
+      <button class="x" onclick="toggleGuru()" aria-label="Close">×</button>
+    </div>
+    <div class="guru-modes" id="guruModes">
+      <button class="on" data-mode="teacher" onclick="setGuruMode(this,'teacher')">As a teacher</button>
+      <button data-mode="child" onclick="setGuruMode(this,'child')">For a child</button>
+      <button data-mode="student" onclick="setGuruMode(this,'student')">For a student</button>
+      <button data-mode="professional" onclick="setGuruMode(this,'professional')">For a professional</button>
+    </div>
+    <div class="guru-chat" id="guruChat"></div>
+    <div class="chips" id="guruChips"></div>
+    <div class="guru-input">
+      <input id="guruInput" placeholder="Ask about any shloka or concept…" onkeydown="if(event.key==='Enter')sendGuru()">
+      <button onclick="sendGuru()">Ask</button>
+    </div>
+  </div>
+</div>
+
+<script src="js/data.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
